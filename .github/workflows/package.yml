@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  TOKA_VERSION: v1.0.0-rc.1
+  TOKA_VERSION: v1.0.0-rc.9
 
 jobs:
   qualify:
