@@ -23,13 +23,13 @@ fn main() -> i32 {
 
     auto root = router.recognize(HttpMethod::GET, "/")
     match cede root {
-        auto Option::Some('matched) => assert('matched.route_name().as_str().equals("health"), "root recognizes")
+        auto Option::Some(matched) => assert(matched.route_name().as_str().equals("health"), "root recognizes")
         _ => assert(false, "root recognizes")
     }
     expect_match(router, HttpMethod::GET, "/notes/42?view=full", "notes.show", "id", "42")
     auto static_match = router.recognize(HttpMethod::GET, "/notes/new")
     match cede static_match {
-        auto Option::Some('matched) => assert('matched.route_name().as_str().equals("notes.new"), "static route wins")
+        auto Option::Some(matched) => assert(matched.route_name().as_str().equals("notes.new"), "static route wins")
         _ => assert(false, "static route wins")
     }
     expect_match(router, HttpMethod::GET, "/files/a%2Fb", "files.show", "name", "a%2Fb")

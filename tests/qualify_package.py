@@ -124,8 +124,8 @@ def write_consumer(project: Path, dependency: Path) -> None:
         "    auto router# = Router::new()\n"
         '    if router#.add(HttpMethod::GET, "/items/:id", "items.show").is_err() { return 1 }\n'
         '    match cede router.recognize(HttpMethod::GET, "/items/7?source=lock") {\n'
-        "        auto Option::Some('matched) => {\n"
-        '            if !\'matched.param("id").unwrap().as_str().equals("7") { return 2 }\n'
+        "        auto Option::Some(matched) => {\n"
+        '            if !matched.param("id").unwrap().as_str().equals("7") { return 2 }\n'
         "            return 0\n"
         "        }\n"
         "        _ => return 3\n"

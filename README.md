@@ -12,8 +12,8 @@ auto router# = Router::new()
 router#.add(HttpMethod::GET, "/notes/:id", "notes.show").unwrap()
 
 match cede router.recognize(HttpMethod::GET, "/notes/42?view=full") {
-    auto Option::Some('matched) => {
-        auto id = 'matched.param("id").unwrap()
+    auto Option::Some(matched) => {
+        auto id = matched.param("id").unwrap()
         // dispatch `matched.route_name()` in application code
     }
     _ => {}
